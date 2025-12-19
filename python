@@ -1,0 +1,33 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# -----------------------------
+# 1. Load Dataset
+# -----------------------------
+# Replace 'data.csv' with your dataset file
+data = pd.read_csv("data.csv")
+
+print("First 5 rows of the dataset:")
+print(data.head())
+
+# -----------------------------
+# 2. Data Overview
+# -----------------------------
+print("\nDataset Info:")
+print(data.info())
+
+print("\nStatistical Summary:")
+print(data.describe())
+
+# -----------------------------
+# 3. Data Cleaning
+# -----------------------------
+
+# Check missing values
+print("\nMissing Values:")
+print(data.isnull().sum())
+
+# Fill missing numerical values with mean
+for col in data.select_dtypes(include=np.number):
+    data[col].fillna(data[col].mean(), inplace=True)
